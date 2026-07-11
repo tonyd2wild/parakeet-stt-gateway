@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "parakeet-stt-gateway"
+version = "0.1.0"
+description = "Private OpenAI-compatible speech-to-text gateway with local Parakeet and OpenAI backends"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Tony DeAngelo"}]
+keywords = ["speech-to-text", "parakeet", "openai", "stt", "ai-agents", "hermes", "openclaw"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.30,<1",
+  "httpx>=0.27,<1",
+  "python-multipart>=0.0.12",
+  "pydantic-settings>=2.6,<3",
+]
+
+[project.optional-dependencies]
+local-mlx = ["parakeet-mlx>=0.3.0"]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.8"]
+
+[project.scripts]
+parakeet-stt-gateway = "parakeet_stt_gateway.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/tonyd2wild/parakeet-stt-gateway"
+Repository = "https://github.com/tonyd2wild/parakeet-stt-gateway"
+Issues = "https://github.com/tonyd2wild/parakeet-stt-gateway/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/parakeet_stt_gateway"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

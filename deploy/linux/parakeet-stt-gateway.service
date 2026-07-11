@@ -1,0 +1,18 @@
+[Unit]
+Description=Parakeet STT Gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=CHANGE_ME
+WorkingDirectory=/opt/parakeet-stt-gateway
+EnvironmentFile=/opt/parakeet-stt-gateway/.env
+ExecStart=/opt/parakeet-stt-gateway/.venv/bin/parakeet-stt-gateway
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
